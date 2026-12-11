@@ -353,6 +353,25 @@ Verificado: clases del HTML presentes en el CSS, DM Sans cargada (400/500/600/70
 **Por que**: la tipografia no es negociable en la identidad de la web; ademas Times mejora poco la legibilidad.
 **Para vigilar**: tras cada despliegue, comprobar que `getComputedStyle(body).fontFamily` empieza por `__DM_Sans`.
 
+### 2026-12-03 — Informe trimestral (25 ago – 1 dic)
+
+**Que se hizo**: informe interactivo para David (artefacto privado https://claude.ai/artifact/WoA37sVpEYbfwNxamaazgm,
+copia HTML en `docs/informe-trimestral/`). Datos de Search Console: 1.031 clics, 3.915 impresiones, CTR 26,3 %,
+posicion 5. Antes (25 ago–21 sep) 191 clics / pos. 7,1 -> despues (4 nov–1 dic) 322 clics / pos. 4,4.
+2 contactos reales en 3 meses; un tercero (17 nov) preguntaba por Campanar (Valencia): confusion con la Sales
+de Valencia, no contado. Amortizacion: una operacion de 1.500 € cubre 50 meses de cuota.
+**Para vigilar**: la busqueda exacta "sales inmobiliaria" empeoro (2,6 -> 4,2).
+
+### 2026-12-11 — Datos estructurados en cada ficha (RealEstateListing + BreadcrumbList)
+
+**Que se hizo**: cada ficha publica ahora JSON-LD con el anuncio (`RealEstateListing`: titulo, descripcion, fotos,
+fecha, tipo de vivienda, zona, m2, habitaciones, banos, precio y si esta vendida) y la ruta Inicio > Propiedades >
+ficha (`BreadcrumbList`, coincide con la miga visible). Precios y superficies implausibles se omiten, igual que en
+titulos y meta. Comprobado con las 36 fichas reales (34 con precio). Commit e84cb1b.
+**Por que**: Google entiende mejor que cada pagina es un anuncio con precio y zona, y puede mostrar la ruta en
+lugar de la URL en resultados. No es un factor directo de posicion y no hay "resultado enriquecido" de viviendas.
+**Contexto**: desde el 29 nov las impresiones suben (hasta ~90/dia, maximo del periodo); los clics siguen en 10-14/dia.
+
 ---
 
 ## Formato para futuras entradas
