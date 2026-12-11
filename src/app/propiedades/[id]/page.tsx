@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { CONTACT, phoneHref, whatsappHref } from '@/lib/contact'
 import { getPropertyByParam } from '@/lib/properties-store'
-import { buildMetaDescription, buildSeoTitle, propertyPath, propertySlug } from '@/lib/listing-seo'
+import { buildListingJsonLd, buildMetaDescription, buildSeoTitle, propertyPath, propertySlug } from '@/lib/listing-seo'
 import { formatPrice, hasPrice, OPERATION_LABELS, parseImages, STATUS_LABELS, typeLabelList, typesLabel } from '@/lib/utils'
 import { cn } from '@/lib/utils'
 import { PropertyImageViewer } from '@/components/properties/PropertyImageViewer'
@@ -221,6 +221,10 @@ export default async function PropertyDetailPage({
 
   return (
     <div className="pt-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildListingJsonLd(property)).replace(/</g, '\\u003c') }}
+      />
       <div className="max-w-7xl mx-auto px-6 md:px-10 pt-8 pb-4">
         <nav className="flex items-center gap-2 text-xs text-stone-400">
           <Link href="/" className="hover:text-stone-600 transition-colors">Inicio</Link>

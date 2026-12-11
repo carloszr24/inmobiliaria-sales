@@ -1,6 +1,6 @@
 import type { Property } from '../types'
-import { fixSpanishText, formatLocation, toSentenceCase, truncateAtWord } from './seo'
-import { formatPrice, hasPrice, primaryType, TYPE_LABELS } from './utils'
+import { fixSpanishText, formatLocation, SITE_NAME, SITE_URL, toSentenceCase, truncateAtWord } from './seo'
+import { formatPrice, hasPrice, parseImages, primaryType, TYPE_LABELS } from './utils'
 
 const HEADLINE_TYPES: Record<string, string> = { ...TYPE_LABELS, chalet: 'Chalet', otros: 'Inmueble' }
 
@@ -186,4 +186,70 @@ export function buildMetaDescription(p: Property): string {
   const cta = ' Solicita información y visita con Sales Inmobiliaria.'
   if (`${text}${cta}`.length <= 158) return `${text}${cta}`
   return truncateAtWord(text, 158)
+}
+
+// ---------- Datos estructurados (JSON-LD) de la ficha ----------
+
+const SCHEMA_TYPES: Record<string, string> = {
+  piso: 'Apartment',
+  atico: 'Apartment',
+  casa: 'House',
+  chalet: 'SingleFamilyResidence',
+  local: 'Place',
+  terreno: 'Place',
+  garaje: 'Place',
+  oficina: 'Place',
+}
+
+/** Anuncio (RealEstateListing) y ruta de navegacion (BreadcrumbList) de la ficha. Solo se incluyen datos que
+ * ya se ven en la pagina; precios o superficies implausibles se omiten igual que en titulos y meta. */
+export function buildListingJsonLd(p: Property & { displayTitle?: string }) {
+  const url = `${SITE_URL}${propertyPath(p)}`
+  const name = p.displayTitle || tidyTitle(p.title || '') || buildSeoTitle(p)
+  const images = parseImages(p.images).slice(0, 10)
+  const place: Record<string, unknown> = {
+    '@type': SCHEMA_TYPES[primaryType(p.type)] ?? 'Place',
+    name,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: formatLocation(p.location),
+      addressRegion: 'Córdoba',
+      addressCountry: 'ES',
+    },
+  }
+  if (plausibleArea(p)) place.floorSize = { '@type': 'QuantitativeValue', value: p.sqMeters, unitCode: 'MTK' }
+  if (p.bedrooms) place.numberOfBedrooms = p.bedrooms
+  if (p.bathrooms) place.numberOfBathroomsTotal = p.bathrooms
+
+  const listing: Record<string, unknown> = {
+    '@type': 'RealEstateListing',
+    '@id': `${url}#anuncio`,
+    url,
+    name,
+    description: buildMetaDescription(p),
+    image: images.length ? images : undefined,
+    datePosted: new Date(p.createdAt).toISOString().slice(0, 10),
+    mainEntity: place,
+    provider: { '@type': 'RealEstateAgent', name: SITE_NAME, url: SITE_URL },
+  }
+  if (hasPrice(p.price) && plausiblePrice(p)) {
+    listing.offers = {
+      '@type': 'Offer',
+      price: p.price,
+      priceCurrency: 'EUR',
+      businessFunction: p.operation === 'alquiler' ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell',
+      availability: p.status === 'vendido' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+    }
+  }
+
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Propiedades', item: `${SITE_URL}/propiedades` },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  }
+
+  return { '@context': 'https://schema.org', '@graph': [listing, breadcrumb] }
 }
