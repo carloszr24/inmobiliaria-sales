@@ -6,6 +6,7 @@ import { MAX_FEATURED_ON_HOME } from '@/lib/property-db'
 import { LEAD_INTENT_LABELS, LEAD_SOURCE_LABELS, LEAD_STATUS_LABELS } from '@/lib/leads'
 import { formatPrice, hasPrice, OPERATION_LABELS, PROPERTY_OPERATIONS, PROPERTY_STATUSES, PROPERTY_TYPES, serializeTypes, parseTypes, STATUS_LABELS, TYPE_LABELS, typesLabel } from '@/lib/utils'
 import { cn } from '@/lib/utils'
+import { applyWatermark } from '@/lib/watermark'
 
 type ImageItem =
   | { id: string; kind: 'existing'; url: string }
@@ -315,7 +316,8 @@ export default function AdminPage() {
     for (const item of imageItems) {
       if (item.kind !== 'new') continue
       const fd = new FormData()
-      fd.append('file', item.file)
+      // Si falla la marca de agua no se sube la foto sin marcar
+      fd.append('file', await applyWatermark(item.file, item.file.name))
       const res = await fetch(`/api/uploads/property-image?propertyId=${encodeURIComponent(propertyId)}`, {
         method: 'POST',
         credentials: 'include',
