@@ -372,6 +372,15 @@ titulos y meta. Comprobado con las 36 fichas reales (34 con precio). Commit e84c
 lugar de la URL en resultados. No es un factor directo de posicion y no hay "resultado enriquecido" de viviendas.
 **Contexto**: desde el 29 nov las impresiones suben (hasta ~90/dia, maximo del periodo); los clics siguen en 10-14/dia.
 
+### 2026-12-14 — Marca de agua en las fotos de propiedades
+
+**Que se hizo**: a peticion del gerente. Las fotos nuevas se marcan en el navegador al guardar la ficha
+(`src/lib/watermark.ts`, sin proceso en servidor), patron repetido suave + logo, distinto en cada foto, max. 1600 px.
+Sustituidas las 317 fotos de las 36 fichas. Originales en `../fotos-originales-sin-marca/` (con `manifiesto.json`
+y `sustituciones.json` para revertir). Commit f6cee15.
+**Pendiente**: borrar de Supabase las originales sin marca (requiere OK de Carlos) y una subida de prueba desde el panel.
+**Nota**: una marca visible no es imposible de quitar con IA; solo lo encarece.
+
 ---
 
 ## Formato para futuras entradas
