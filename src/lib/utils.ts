@@ -62,8 +62,11 @@ export function serializeTypes(types: string[]): string {
   return Array.from(new Set(types)).join(',')
 }
 
+/** Tipo que manda en URL, titulo SEO y datos estructurados. Si se marco "casa" junto a otro tipo (p. ej.
+ * piso y casa) manda "casa", que es como se anuncia y como se busca. */
 export function primaryType(type: string | null | undefined): string {
-  return parseTypes(type)[0] ?? ''
+  const types = parseTypes(type)
+  return types.includes('casa') ? 'casa' : (types[0] ?? '')
 }
 
 export function typeLabelList(type: string | null | undefined): string[] {
