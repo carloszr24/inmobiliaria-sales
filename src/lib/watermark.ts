@@ -43,7 +43,31 @@ function stamp(logo: HTMLImageElement, width: number): HTMLCanvasElement {
   return canvas
 }
 
-export async function applyWatermark(file: Blob, name = 'foto.jpg'): Promise<File> {
+export interface WatermarkedPhoto {
+  full: File // 1600 px, ficha y ampliada
+  card: File // 800 px, tarjetas del listado
+  thumb: File // 200 px, tira de miniaturas
+}
+
+function toJpeg(canvas: HTMLCanvasElement, quality: number, name: string): Promise<File> {
+  return new Promise((resolve, reject) =>
+    canvas.toBlob(
+      (blob) => (blob ? resolve(new File([blob], name, { type: 'image/jpeg' })) : reject(new Error('No se pudo generar la imagen'))),
+      'image/jpeg',
+      quality
+    )
+  )
+}
+
+function shrink(source: HTMLCanvasElement, maxSide: number): HTMLCanvasElement {
+  const scale = Math.min(1, maxSide / Math.max(source.width, source.height))
+  const { canvas, ctx } = createCanvas(Math.round(source.width * scale), Math.round(source.height * scale))
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height)
+  return canvas
+}
+
+export async function applyWatermark(file: Blob, name = 'foto.jpg'): Promise<WatermarkedPhoto> {
   const [logo, photo] = await Promise.all([loadLogo(), createImageBitmap(file, { imageOrientation: 'from-image' })])
   const scale = Math.min(1, MAX_SIDE / Math.max(photo.width, photo.height))
   const W = Math.round(photo.width * scale)
@@ -86,7 +110,11 @@ export async function applyWatermark(file: Blob, name = 'foto.jpg'): Promise<Fil
   ctx.drawImage(main, -main.width / 2, -main.height / 2)
   ctx.restore()
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', QUALITY))
-  if (!blob) throw new Error('No se pudo generar la foto con marca de agua')
-  return new File([blob], name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })
+  const base = name.replace(/\.[^.]+$/, '')
+  const [full, card, thumb] = await Promise.all([
+    toJpeg(canvas, QUALITY, base + '.jpg'),
+    toJpeg(shrink(canvas, 800), 0.75, base + '-800.jpg'),
+    toJpeg(shrink(canvas, 200), 0.75, base + '-200.jpg'),
+  ])
+  return { full, card, thumb }
 }

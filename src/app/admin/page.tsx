@@ -317,7 +317,10 @@ export default function AdminPage() {
       if (item.kind !== 'new') continue
       const fd = new FormData()
       // Si falla la marca de agua no se sube la foto sin marcar
-      fd.append('file', await applyWatermark(item.file, item.file.name))
+      const photo = await applyWatermark(item.file, item.file.name)
+      fd.append('file', photo.full)
+      fd.append('card', photo.card)
+      fd.append('thumb', photo.thumb)
       const res = await fetch(`/api/uploads/property-image?propertyId=${encodeURIComponent(propertyId)}`, {
         method: 'POST',
         credentials: 'include',

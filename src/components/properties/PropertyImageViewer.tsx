@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import { SizedImage } from './SizedImage'
 
 interface PropertyImageViewerProps {
   images: string[]
@@ -117,11 +118,11 @@ export function PropertyImageViewer({ images, title }: PropertyImageViewerProps)
               className={`relative aspect-square overflow-hidden bg-stone-100 border ${index === i ? 'border-stone-900' : 'border-transparent'}`}
               aria-label={`Ver imagen ${i + 1}`}
             >
-              <Image
+              <SizedImage
+                size="thumb"
                 src={img}
                 alt={`${title} miniatura ${i + 1}`}
                 fill
-                unoptimized
                 className="object-cover"
                 sizes="15vw"
               />

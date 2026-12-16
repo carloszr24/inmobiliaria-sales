@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { SizedImage } from './SizedImage'
 import { Property } from '@/types'
 import { propertyPath } from '@/lib/listing-seo'
 import { formatPrice, hasPrice, OPERATION_LABELS, parseImages, STATUS_LABELS, typesLabel } from '@/lib/utils'
@@ -28,11 +28,11 @@ export function PropertyCard({ property, variant = 'default' }: PropertyCardProp
       <article className="card-hover overflow-hidden bg-white border border-stone-100">
         {/* Image */}
         <div className={cn('relative overflow-hidden bg-stone-100', isFeaturedMinimal ? 'aspect-[3/4]' : 'aspect-[16/10]')}>
-          <Image
+          <SizedImage
+            size="card"
             src={firstImage}
             alt={property.displayTitle || property.title}
             fill
-            unoptimized
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes={isFeaturedMinimal ? '(max-width: 768px) 86vw, (max-width: 1024px) 68vw, 31vw' : '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'}
           />
