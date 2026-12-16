@@ -392,6 +392,10 @@ marcadas como piso+casa pasan a URL y titulo de "casa" (308 desde la antigua). C
 **Resultado**: 40/40 URLs del sitemap responden, sin titulos ni metas repetidas, con canonical y datos estructurados.
 **Pendiente**: confirmar con David habitaciones de cdbe (ficha 3, texto 2), m2 de vv8r (115 / 110), local Disco-Pub
 sin precio; revisar indexacion en Search Console; medir el consumo de Supabase a los 7 dias.
+**Comprobado despues**: ciclo de Supabase 16 dic-16 ene a cero; 951 archivos (317 fotos + miniaturas) con cache de
+1 año; 0 errores de seguridad y 1 aviso (el bucket publico permite listar archivos). Search Console (11 dic): 69
+paginas indexadas, 19 sin indexar (8 redirecciones, 5 404 de fichas retiradas, 3 canonica distinta, 2 rastreadas
+sin indexar, 1 bloqueada por robots).
 
 ---
 
