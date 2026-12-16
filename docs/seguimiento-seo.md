@@ -396,6 +396,9 @@ sin precio; revisar indexacion en Search Console; medir el consumo de Supabase a
 1 año; 0 errores de seguridad y 1 aviso (el bucket publico permite listar archivos). Search Console (11 dic): 69
 paginas indexadas, 19 sin indexar (8 redirecciones, 5 404 de fichas retiradas, 3 canonica distinta, 2 rastreadas
 sin indexar, 1 bloqueada por robots).
+**Cierre (16 dic)**: borradas de Supabase las 317 originales sin marca (copia en `../fotos-originales-sin-marca/`) y
+eliminada la politica `property_images_public_read` (ya no se pueden listar los archivos con la clave publica; las
+fotos se siguen viendo).
 
 ---
 
