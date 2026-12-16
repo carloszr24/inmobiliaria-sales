@@ -381,6 +381,18 @@ y `sustituciones.json` para revertir). Commit f6cee15.
 **Pendiente**: borrar de Supabase las originales sin marca (requiere OK de Carlos) y una subida de prueba desde el panel.
 **Nota**: una marca visible no es imposible de quitar con IA; solo lo encarece.
 
+### 2026-12-16 — Revision rutinaria, correcciones de datos y ahorro de trafico de fotos
+
+**Incidencia (15 dic)**: web caida (error 500) porque Supabase bloqueo el proyecto al superar la cuota gratuita de
+descarga de fotos (5,6 de 5 GB). Recuperada al reiniciarse el ciclo (16 dic).
+**Que se hizo**: miniaturas (800 px en listado, 200 px en la tira de la ficha) y cache de 1 año para las 317 fotos
+y las nuevas. Commit a6d3501. Datos corregidos: precio de casa-en-venta-cdbe (139 -> 139.000 €), superficie del
+suelo urbano 6wql (5 -> 5.156 m2), telefono en la descripcion de vv8r (629590353 -> 619590353). Las 3 "casa en venta"
+marcadas como piso+casa pasan a URL y titulo de "casa" (308 desde la antigua). Commit 41d5ef1.
+**Resultado**: 40/40 URLs del sitemap responden, sin titulos ni metas repetidas, con canonical y datos estructurados.
+**Pendiente**: confirmar con David habitaciones de cdbe (ficha 3, texto 2), m2 de vv8r (115 / 110), local Disco-Pub
+sin precio; revisar indexacion en Search Console; medir el consumo de Supabase a los 7 dias.
+
 ---
 
 ## Formato para futuras entradas
